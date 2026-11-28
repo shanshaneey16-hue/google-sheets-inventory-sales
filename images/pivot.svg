@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="Arial, Helvetica, sans-serif">
+  <rect x="5" y="5" width="630" height="290" rx="12" fill="#ffffff" stroke="#cfdcd4" stroke-width="2"/>
+  <text x="24" y="34" font-size="14" font-weight="bold" fill="#0f3d2e">Pivot table: sales by category</text>
+  <g font-size="12">
+    <rect x="24" y="48" width="260" height="28" fill="#0f3d2e"/>
+    <text x="34" y="67" fill="#fff" font-weight="bold">Category</text><text x="274" y="67" fill="#fff" font-weight="bold" text-anchor="end">SUM of Total</text>
+    <g fill="#1f2b25"><text x="34" y="98">Drinks</text><text x="274" y="98" text-anchor="end">220</text>
+    <text x="34" y="126">Grocery</text><text x="274" y="126" text-anchor="end">296</text></g>
+    <line x1="24" y1="108" x2="284" y2="108" stroke="#e3ebe6"/>
+    <rect x="24" y="136" width="260" height="28" fill="#e8f5ee"/>
+    <text x="34" y="155" fill="#0f3d2e" font-weight="bold">Grand Total</text><text x="274" y="155" fill="#0f3d2e" font-weight="bold" text-anchor="end">516</text>
+    <rect x="24" y="186" width="260" height="88" rx="8" fill="#f4faf6" stroke="#cfdcd4"/>
+    <text x="38" y="208" fill="#4b5d54" font-weight="bold">Pivot table editor</text>
+    <text x="38" y="230" fill="#4b5d54">Rows: Category</text>
+    <text x="38" y="250" fill="#4b5d54">Values: Total (SUM)</text>
+  </g>
+  <text x="330" y="34" font-size="14" font-weight="bold" fill="#0f3d2e">Chart from the pivot table</text>
+  <line x1="340" y1="250" x2="610" y2="250" stroke="#9fb3a8"/>
+  <g font-size="12" text-anchor="middle" fill="#4b5d54">
+    <rect x="380" y="101" width="70" height="149" fill="#4caf7d"/><text x="415" y="268">Drinks</text><text x="415" y="94">₱220</text>
+    <rect x="500" y="50" width="70" height="200" fill="#15803d"/><text x="535" y="268">Grocery</text><text x="535" y="44">₱296</text>
+  </g>
+</svg>

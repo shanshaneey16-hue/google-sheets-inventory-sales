@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" font-family="Arial, Helvetica, sans-serif">
+  <rect x="5" y="5" width="630" height="310" rx="12" fill="#ffffff" stroke="#cfdcd4" stroke-width="2"/>
+  <rect x="20" y="20" width="600" height="30" rx="6" fill="#f4faf6" stroke="#cfdcd4"/>
+  <text x="32" y="40" font-size="13" font-weight="bold" fill="#15803d" font-style="italic">fx</text>
+  <text x="56" y="40" font-size="13" fill="#1f2b25" font-family="Consolas, 'Courier New', monospace">=XLOOKUP(B7, Products!A:A, Products!D:D, 0)</text>
+  <g font-size="12">
+    <rect x="20" y="62" width="600" height="28" fill="#0f3d2e"/>
+    <g fill="#ffffff" font-weight="bold"><text x="30" y="81">Date</text><text x="130" y="81">Item ID</text><text x="240" y="81">Item</text><text x="400" y="81">Qty</text><text x="460" y="81">Unit price</text><text x="550" y="81">Total</text></g>
+    <g fill="#1f2b25">
+      <text x="30" y="110">11/28/2026</text><text x="130" y="110">P001</text><text x="240" y="110">Rice 1 kg</text><text x="400" y="110">3</text><text x="460" y="110">55</text><text x="550" y="110">165</text>
+      <text x="30" y="138">11/28/2026</text><text x="130" y="138">P006</text><text x="240" y="138">Coffee 3-in-1</text><text x="400" y="138">10</text><text x="460" y="138">10</text><text x="550" y="138">100</text>
+      <text x="30" y="166">11/28/2026</text>
+    </g>
+    <rect x="120" y="150" width="100" height="24" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+    <text x="130" y="166" fill="#7a8a82">Select…</text><text x="208" y="166" fill="#15803d">▾</text>
+    <g stroke="#e3ebe6"><line x1="20" y1="120" x2="620" y2="120"/><line x1="20" y1="148" x2="620" y2="148"/></g>
+    <rect x="120" y="176" width="200" height="128" rx="6" fill="#ffffff" stroke="#9fb3a8"/>
+    <rect x="121" y="177" width="198" height="24" fill="#e8f5ee"/>
+    <g fill="#1f2b25"><text x="134" y="194">P001 – Rice 1 kg</text><text x="134" y="218">P002 – Instant Noodles</text><text x="134" y="242">P003 – Bottled Water</text><text x="134" y="266">P004 – Laundry Soap</text><text x="134" y="290">P005 – Canned Sardines</text></g>
+    <rect x="346" y="196" width="262" height="72" rx="8" fill="#fff6e5" stroke="#e0a23b"/>
+    <text x="360" y="220" fill="#6b4a0f" font-weight="bold">Only listed Item IDs are allowed.</text>
+    <text x="360" y="240" fill="#6b4a0f">Typos are rejected, so every sale</text>
+    <text x="360" y="258" fill="#6b4a0f">matches a product.</text>
+  </g>
+</svg>

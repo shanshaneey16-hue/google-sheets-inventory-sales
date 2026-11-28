@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" font-family="Arial, Helvetica, sans-serif">
+  <rect x="10" y="10" width="620" height="420" rx="14" fill="#ffffff" stroke="#cfdcd4" stroke-width="2"/>
+  <rect x="10" y="10" width="620" height="44" rx="14" fill="#e8f5ee"/><rect x="10" y="40" width="620" height="14" fill="#e8f5ee"/>
+  <text x="30" y="38" font-size="15" font-weight="bold" fill="#0f3d2e">Aling Nena's Store – Inventory &amp; Sales</text>
+  <text x="610" y="38" font-size="12" fill="#4b5d54" text-anchor="end">Dashboard</text>
+  <rect x="30" y="72" width="180" height="86" rx="10" fill="#f4faf6" stroke="#cfdcd4"/>
+  <text x="46" y="98" font-size="12" fill="#4b5d54">Today's sales</text>
+  <text x="46" y="136" font-size="30" font-weight="bold" fill="#0f3d2e">₱516</text>
+  <rect x="230" y="72" width="180" height="86" rx="10" fill="#fdecea" stroke="#f3b9b3"/>
+  <text x="246" y="98" font-size="12" fill="#8a2a20">Items to reorder</text>
+  <text x="246" y="136" font-size="30" font-weight="bold" fill="#b42318">3</text>
+  <rect x="430" y="72" width="180" height="86" rx="10" fill="#f4faf6" stroke="#cfdcd4"/>
+  <text x="446" y="98" font-size="12" fill="#4b5d54">Sales entries today</text>
+  <text x="446" y="136" font-size="30" font-weight="bold" fill="#0f3d2e">5</text>
+  <text x="30" y="192" font-size="13" font-weight="bold" fill="#0f3d2e">Sales by item today (₱)</text>
+  <line x1="30" y1="370" x2="370" y2="370" stroke="#9fb3a8"/>
+  <g font-size="11" fill="#4b5d54" text-anchor="middle">
+    <rect x="44" y="245" width="38" height="125" fill="#15803d"/><text x="63" y="386">Rice</text><text x="63" y="238">165</text>
+    <rect x="102" y="279" width="38" height="91" fill="#15803d"/><text x="121" y="386">Water</text><text x="121" y="272">120</text>
+    <rect x="160" y="294" width="38" height="76" fill="#15803d"/><text x="179" y="386">Coffee</text><text x="179" y="287">100</text>
+    <rect x="218" y="313" width="38" height="57" fill="#15803d"/><text x="237" y="386">Noodles</text><text x="237" y="306">75</text>
+    <rect x="276" y="328" width="38" height="42" fill="#15803d"/><text x="295" y="386">Sardines</text><text x="295" y="321">56</text>
+  </g>
+  <rect x="400" y="178" width="210" height="222" rx="10" fill="#ffffff" stroke="#cfdcd4"/>
+  <text x="416" y="204" font-size="13" font-weight="bold" fill="#0f3d2e">Reorder list</text>
+  <g font-size="12">
+    <rect x="410" y="220" width="190" height="34" rx="6" fill="#fdecea"/><text x="420" y="242" fill="#1f2b25">Canned Sardines</text><text x="590" y="242" fill="#b42318" text-anchor="end" font-weight="bold">5 left</text>
+    <rect x="410" y="262" width="190" height="34" rx="6" fill="#fdecea"/><text x="420" y="284" fill="#1f2b25">Rice 1 kg</text><text x="590" y="284" fill="#b42318" text-anchor="end" font-weight="bold">8 left</text>
+    <rect x="410" y="304" width="190" height="34" rx="6" fill="#fdecea"/><text x="420" y="326" fill="#1f2b25">Bottled Water</text><text x="590" y="326" fill="#b42318" text-anchor="end" font-weight="bold">14 left</text>
+  </g>
+  <text x="416" y="370" font-size="11" fill="#4b5d54">Updates automatically from</text>
+  <text x="416" y="386" font-size="11" fill="#4b5d54">the Products sheet.</text>
+  <g font-size="12">
+    <rect x="30" y="398" width="80" height="24" fill="#ffffff" stroke="#cfdcd4"/><text x="70" y="414" text-anchor="middle" fill="#4b5d54">Products</text>
+    <rect x="110" y="398" width="64" height="24" fill="#ffffff" stroke="#cfdcd4"/><text x="142" y="414" text-anchor="middle" fill="#4b5d54">Sales</text>
+    <rect x="174" y="398" width="86" height="24" fill="#ffffff" stroke="#cfdcd4"/><text x="217" y="414" text-anchor="middle" fill="#4b5d54">Deliveries</text>
+    <rect x="260" y="398" width="92" height="24" fill="#e8f5ee" stroke="#15803d"/><text x="306" y="414" text-anchor="middle" fill="#15803d" font-weight="bold">Dashboard</text>
+  </g>
+</svg>

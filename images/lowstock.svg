@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" font-family="Arial, Helvetica, sans-serif">
+  <rect x="5" y="5" width="650" height="290" rx="12" fill="#ffffff" stroke="#cfdcd4" stroke-width="2"/>
+  <text x="24" y="34" font-size="14" font-weight="bold" fill="#0f3d2e">Products sheet – rows turn red when stock reaches the reorder level</text>
+  <g font-size="12">
+    <rect x="20" y="48" width="620" height="30" fill="#0f3d2e"/>
+    <g fill="#ffffff" font-weight="bold"><text x="30" y="68">ID</text><text x="80" y="68">Item</text><text x="250" y="68">Price</text><text x="320" y="68">Current stock</text><text x="440" y="68">Reorder level</text><text x="560" y="68">Status</text></g>
+    <rect x="20" y="78" width="620" height="34" fill="#fdecea"/>
+    <g fill="#1f2b25"><text x="30" y="100">P001</text><text x="80" y="100">Rice 1 kg</text><text x="250" y="100">₱55</text><text x="320" y="100">8</text><text x="440" y="100">10</text></g><text x="560" y="100" fill="#b42318" font-weight="bold">Reorder</text>
+    <rect x="20" y="112" width="620" height="34" fill="#ffffff"/>
+    <g fill="#1f2b25"><text x="30" y="134">P002</text><text x="80" y="134">Instant Noodles</text><text x="250" y="134">₱15</text><text x="320" y="134">62</text><text x="440" y="134">30</text><text x="560" y="134">OK</text></g>
+    <rect x="20" y="146" width="620" height="34" fill="#fdecea"/>
+    <g fill="#1f2b25"><text x="30" y="168">P003</text><text x="80" y="168">Bottled Water 500 ml</text><text x="250" y="168">₱20</text><text x="320" y="168">14</text><text x="440" y="168">15</text></g><text x="560" y="168" fill="#b42318" font-weight="bold">Reorder</text>
+    <rect x="20" y="180" width="620" height="34" fill="#ffffff"/>
+    <g fill="#1f2b25"><text x="30" y="202">P004</text><text x="80" y="202">Laundry Soap</text><text x="250" y="202">₱12</text><text x="320" y="202">32</text><text x="440" y="202">10</text><text x="560" y="202">OK</text></g>
+    <rect x="20" y="214" width="620" height="34" fill="#fdecea"/>
+    <g fill="#1f2b25"><text x="30" y="236">P005</text><text x="80" y="236">Canned Sardines</text><text x="250" y="236">₱28</text><text x="320" y="236">5</text><text x="440" y="236">12</text></g><text x="560" y="236" fill="#b42318" font-weight="bold">Reorder</text>
+    <rect x="20" y="248" width="620" height="34" fill="#ffffff"/>
+    <g fill="#1f2b25"><text x="30" y="270">P006</text><text x="80" y="270">Coffee 3-in-1</text><text x="250" y="270">₱10</text><text x="320" y="270">55</text><text x="440" y="270">40</text><text x="560" y="270">OK</text></g>
+    <g stroke="#e3ebe6"><line x1="20" y1="112" x2="640" y2="112"/><line x1="20" y1="146" x2="640" y2="146"/><line x1="20" y1="180" x2="640" y2="180"/><line x1="20" y1="214" x2="640" y2="214"/><line x1="20" y1="248" x2="640" y2="248"/></g>
+  </g>
+</svg>
