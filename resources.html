@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Step-by-step Google Sheets tutorials, a formula cheat sheet, best practices, safety tips, a case example, and references for inventory and sales monitoring.">
+  <title>Tutorials &amp; Resources | StockSheet: Google Sheets for Inventory and Sales</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="34" height="34">
+        <span>StockSheet</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="content.html">Inventory &amp; Sales Guide</a></li>
+          <li><a href="resources.html" aria-current="page">Tutorials &amp; Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container narrow">
+        <p class="eyebrow">Additional Information</p>
+        <h1>Tutorials &amp; Resources</h1>
+        <p class="lead">Short tutorials you can follow in your own spreadsheet, a formula cheat sheet, best practices, safety tips, a case example, and the references used on this website.</p>
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-title">On this page</p>
+          <ol>
+            <li><a href="#tutorials">Quick tutorials</a></li>
+            <li><a href="#cheat-sheet">Formula cheat sheet</a></li>
+            <li><a href="#best-practices">Best practices</a></li>
+            <li><a href="#safety">Safety tips</a></li>
+            <li><a href="#case">Case example</a></li>
+            <li><a href="#references">References</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section id="tutorials" class="section" aria-labelledby="tutorials-heading">
+      <div class="container">
+        <h2 id="tutorials-heading" class="center">Quick Tutorials</h2>
+        <p class="center section-intro">These steps are for Google Sheets on a computer. Menu names may change slightly as Google updates the app.</p>
+        <div class="tutorial-grid">
+          <article class="tutorial">
+            <h3>Add an Item ID dropdown</h3>
+            <ol>
+              <li>In the Sales sheet, select the Item ID column (for example, B2:B).</li>
+              <li>Click <strong>Data &gt; Data validation &gt; Add rule</strong>.</li>
+              <li>Under Criteria, choose <strong>Dropdown from a range</strong>.</li>
+              <li>Select the Item IDs in the Products sheet (for example, Products!A2:A).</li>
+              <li>Click <strong>Done</strong>.</li>
+            </ol>
+            <p class="source">Based on <a href="#ref-3">[3]</a></p>
+          </article>
+          <article class="tutorial">
+            <h3>Highlight low-stock items</h3>
+            <ol>
+              <li>In the Products sheet, select the item rows (for example, A2:J).</li>
+              <li>Click <strong>Format &gt; Conditional formatting</strong>.</li>
+              <li>Under "Format cells if", choose <strong>Custom formula is</strong>.</li>
+              <li>Enter <code>=AND($A2&lt;&gt;"", $H2&lt;=$I2)</code> and pick a light red fill.</li>
+              <li>Click <strong>Done</strong>.</li>
+            </ol>
+            <p class="source">Based on <a href="#ref-7">[7]</a></p>
+          </article>
+          <article class="tutorial">
+            <h3>Create a sales pivot table</h3>
+            <ol>
+              <li>Select the Sales data, including the header row.</li>
+              <li>Click <strong>Insert &gt; Pivot table</strong>. It opens on a new sheet.</li>
+              <li>Next to Rows, click <strong>Add</strong> and choose Item.</li>
+              <li>Next to Values, click <strong>Add</strong> and choose Total.</li>
+              <li>To add a chart, select the pivot table and click <strong>Insert &gt; Chart</strong>.</li>
+            </ol>
+            <p class="source">Based on <a href="#ref-8">[8]</a> and <a href="#ref-9">[9]</a></p>
+          </article>
+          <article class="tutorial">
+            <h3>Protect the Products sheet</h3>
+            <ol>
+              <li>Click <strong>Data &gt; Protect sheets and ranges</strong>.</li>
+              <li>Click <strong>Add a sheet or range</strong>, then choose <strong>Sheet</strong> and select Products.</li>
+              <li>Click <strong>Set permissions</strong>.</li>
+              <li>Choose <strong>Restrict who can edit this range</strong>, then <strong>Only you</strong>.</li>
+              <li>Click <strong>Done</strong>.</li>
+            </ol>
+            <p class="source">Based on <a href="#ref-10">[10]</a></p>
+          </article>
+          <article class="tutorial">
+            <h3>Send form answers to the sheet</h3>
+            <ol>
+              <li>Open the sales form in Google Forms.</li>
+              <li>Click <strong>Responses</strong>, then <strong>Summary</strong>.</li>
+              <li>Click <strong>More</strong>, then <strong>Select destination for responses</strong>.</li>
+              <li>Choose <strong>Select existing spreadsheet</strong> and pick the store's workbook.</li>
+              <li>Click <strong>Select</strong>.</li>
+            </ol>
+            <p class="source">Based on <a href="#ref-4">[4]</a></p>
+          </article>
+          <article class="tutorial">
+            <h3>Turn a range into a table</h3>
+            <ol>
+              <li>Select the Products data.</li>
+              <li>Click <strong>Format &gt; Convert to table</strong>.</li>
+              <li>Set each column's type, such as Currency for Price and Number for stock.</li>
+              <li>Use <strong>Insert &gt; Pre-built table</strong> to browse ready-made tables instead.</li>
+            </ol>
+            <p class="source">Based on <a href="#ref-2">[2]</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cheat-sheet" class="section section-tint" aria-labelledby="cheat-heading">
+      <div class="container narrow">
+        <h2 id="cheat-heading">Formula Cheat Sheet</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Formulas used in this project</caption>
+            <thead>
+              <tr>
+                <th scope="col">Function</th>
+                <th scope="col">What it does</th>
+                <th scope="col">Example from the guide</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">XLOOKUP</th>
+                <td>Finds a value in one column and returns the matching value from another</td>
+                <td><code>=XLOOKUP(B2, Products!A:A, Products!D:D, 0)</code></td>
+              </tr>
+              <tr>
+                <th scope="row">SUMIFS</th>
+                <td>Adds numbers that meet one or more conditions</td>
+                <td><code>=SUMIFS(Sales!D:D, Sales!B:B, A2)</code></td>
+              </tr>
+              <tr>
+                <th scope="row">IF</th>
+                <td>Shows one result if a test is true and another if it is false</td>
+                <td><code>=IF(H2&lt;=I2, "Reorder", "OK")</code></td>
+              </tr>
+              <tr>
+                <th scope="row">COUNTIF</th>
+                <td>Counts cells that match a condition</td>
+                <td><code>=COUNTIF(Products!J:J, "Reorder")</code></td>
+              </tr>
+              <tr>
+                <th scope="row">TODAY</th>
+                <td>Returns today's date, updating each day</td>
+                <td><code>"&gt;="&amp;TODAY()</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="best-practices" class="section" aria-labelledby="practices-heading">
+      <div class="container narrow">
+        <h2 id="practices-heading">Best Practices</h2>
+        <ul class="check-list">
+          <li><strong>Give every product a unique ID.</strong> Names like "Coke" and "Coke 1.5L" are easy to mix up. Short codes such as P001 are not.</li>
+          <li><strong>Use one row per sale.</strong> Never combine several sales in one cell, or formulas cannot add them up.</li>
+          <li><strong>Enter dates as real dates.</strong> Type 11/28/2026, not "Saturday", so date formulas work.</li>
+          <li><strong>Never type over a formula.</strong> Formula columns should be protected or shaded so everyone knows not to edit them.</li>
+          <li><strong>Keep data entry and reports separate.</strong> Staff type in the Sales sheet. The Dashboard only reads data.</li>
+          <li><strong>Set realistic reorder levels.</strong> Base them on how many units sell before a delivery arrives.</li>
+          <li><strong>Count the shelves once in a while.</strong> Compare the real count with the sheet to catch missed entries or damaged items.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="safety" class="section section-tint" aria-labelledby="safety-heading">
+      <div class="container narrow">
+        <h2 id="safety-heading">Safety Tips</h2>
+        <div class="tip-grid">
+          <div class="tip tip-warning">
+            <h3>Do not share with "Anyone with the link" as an editor</h3>
+            <p>Anyone who gets the link could change your records. Share with named people only <a class="cite" href="#ref-1">[1]</a>.</p>
+          </div>
+          <div class="tip">
+            <h3>Protection prevents accidents, not theft</h3>
+            <p>Protected ranges stop accidental edits, but Google says they should not be used as a security measure <a class="cite" href="#ref-10">[10]</a>.</p>
+          </div>
+          <div class="tip">
+            <h3>Remove access when staff leave</h3>
+            <p>Check the Share settings regularly and remove people who no longer work at the store.</p>
+          </div>
+          <div class="tip">
+            <h3>Keep customer data to a minimum</h3>
+            <p>A sales log does not need customers' full names, addresses, or phone numbers. Collect only what the business needs.</p>
+          </div>
+          <div class="tip">
+            <h3>Use version history after mistakes</h3>
+            <p>If rows are deleted by accident, open version history and restore an earlier version <a class="cite" href="#ref-11">[11]</a>.</p>
+          </div>
+          <div class="tip">
+            <h3>Secure the owner's account</h3>
+            <p>Business records live in the owner's Google Account, so use a strong password and turn on 2-Step Verification.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="case" class="section" aria-labelledby="case-heading">
+      <div class="container narrow">
+        <h2 id="case-heading">Case Example: A Small Hardware Store</h2>
+        <p class="note">This is a made-up example created to show how the features can be used.</p>
+        <p><strong>The problem.</strong> A small hardware store sold more than 200 items, from nails to paint. Stock was counted by hand once a month. Popular items like cement and PVC pipes often ran out before the count, and customers went to other stores.</p>
+        <p><strong>The solution.</strong> The owner listed every item in a Products sheet with a reorder level. Cashiers recorded sales using an Item ID dropdown, and the owner logged each delivery. Conditional formatting turned low-stock rows red, and a weekly pivot table showed sales by category.</p>
+        <p><strong>The result.</strong> The owner now checks the reorder list every morning instead of waiting for the monthly count. The pivot table showed that plumbing supplies sold faster than expected, so the store gave them more shelf space and ordered them more often.</p>
+      </div>
+    </section>
+
+    <section id="references" class="section section-tint" aria-labelledby="references-heading">
+      <div class="container narrow">
+        <h2 id="references-heading">References</h2>
+        <ol class="reference-list">
+          <li id="ref-1">Google, "Share files from Google Drive," <em>Google Drive Help</em>. [Online]. Available: <a href="https://support.google.com/drive/answer/2494822">https://support.google.com/drive/answer/2494822</a>. [Accessed: Nov. 28, 2026].</li>
+          <li id="ref-2">Google, "Use tables in Google Sheets," <em>Google Docs Editors Help</em>. [Online]. Available: <a href="https://support.google.com/docs/answer/14239833">https://support.google.com/docs/answer/14239833</a>. [Accessed: Nov. 28, 2026].</li>
+          <li id="ref-3">Google, "Create an in-cell dropdown list," <em>Google Docs Editors Help</em>. [Online]. Available: <a href="https://support.google.com/docs/answer/186103">https://support.google.com/docs/answer/186103</a>. [Accessed: Nov. 28, 2026].</li>
+          <li id="ref-4">Google, "Choose where to save form responses," <em>Google Docs Editors Help</em>. [Online]. Available: <a href="https://support.google.com/docs/answer/2917686">https://support.google.com/docs/answer/2917686</a>. [Accessed: Nov. 28, 2026].</li>
+          <li id="ref-5">Google, "XLOOKUP function," <em>Google Docs Editors Help</em>. [Online]. Available: <a href="https://support.google.com/docs/answer/12405947">https://support.google.com/docs/answer/12405947</a>. [Accessed: Nov. 28, 2026].</li>
+          <li id="ref-6">Google, "SUMIFS function," <em>Google Docs Editors Help</em>. [Online]. Available: <a href="https://support.google.com/docs/answer/3238496">https://support.google.com/docs/answer/3238496</a>. [Accessed: Nov. 28, 2026].</li>
+          <li id="ref-7">Google, "Use conditional formatting rules in Google Sheets," <em>Google Docs Editors Help</em>. [Online]. Available: <a href="https://support.google.com/docs/answer/78413">https://support.google.com/docs/answer/78413</a>. [Accessed: Nov. 28, 2026].</li>
+          <li id="ref-8">Google, "Create &amp; use pivot tables," <em>Google Docs Editors Help</em>. [Online]. Available: <a href="https://support.google.com/docs/answer/1272900">https://support.google.com/docs/answer/1272900</a>. [Accessed: Nov. 28, 2026].</li>
+          <li id="ref-9">Google, "Add &amp; edit a chart or graph," <em>Google Docs Editors Help</em>. [Online]. Available: <a href="https://support.google.com/docs/answer/63824">https://support.google.com/docs/answer/63824</a>. [Accessed: Nov. 28, 2026].</li>
+          <li id="ref-10">Google, "Protect, hide, and edit sheets," <em>Google Docs Editors Help</em>. [Online]. Available: <a href="https://support.google.com/docs/answer/144687">https://support.google.com/docs/answer/144687</a>. [Accessed: Nov. 28, 2026].</li>
+          <li id="ref-11">Google, "Find what's changed in a file," <em>Google Docs Editors Help</em>. [Online]. Available: <a href="https://support.google.com/docs/answer/190843">https://support.google.com/docs/answer/190843</a>. [Accessed: Nov. 28, 2026].</li>
+        </ol>
+
+        <h3>Image credits</h3>
+        <p>All illustrations on this website are original drawings made for this project. They show simplified, made-up spreadsheets and are not screenshots of Google products.</p>
+
+        <h3>AI tool disclosure</h3>
+        <p>Claude, an AI assistant made by Anthropic, was used to help draft the website text, code, and illustrations. The group checked the information against the references above and is responsible for the final content.</p>
+        <p class="next-link"><a class="button button-outline" href="index.html">Back to Home</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">StockSheet: Google Sheets for Inventory and Sales Monitoring</p>
+        <p>IS 111 Final Project · Institute of Computing, Davao del Norte State College</p>
+      </div>
+      <div>
+        <p class="footer-title">Group Members</p>
+        <ul class="member-list">
+          <li>Camino, Ashley Kim</li>
+          <li>Camino, Shanee Denise T.</li>
+        </ul>
+      </div>
+      <p class="footer-note">Google Sheets, Google Forms, and Google Workspace are trademarks of Google LLC. This is a student project and is not affiliated with Google. The store and figures used on this website are made-up examples.</p>
+    </div>
+  </footer>
+</body>
+</html>

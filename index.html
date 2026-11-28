@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An informative website on how small businesses use Google Sheets to monitor inventory and sales.">
+  <title>Home | StockSheet: Google Sheets for Inventory and Sales</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="34" height="34">
+        <span>StockSheet</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="content.html">Inventory &amp; Sales Guide</a></li>
+          <li><a href="resources.html">Tutorials &amp; Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Google Applications in Business Processes</p>
+          <h1>Google Sheets for Inventory and Sales Monitoring</h1>
+          <p class="lead">See how a small store can use one shared Google Sheets file to record every sale, update stock counts automatically, and know exactly when to reorder.</p>
+          <div class="hero-actions">
+            <a class="button" href="content.html">Read the Guide</a>
+            <a class="button button-outline" href="resources.html">Try the Tutorials</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="images/dashboard.svg" width="640" height="440" alt="Illustration of a sample Google Sheets dashboard for a small store. It shows today's sales of 516 pesos, 3 items to reorder, a bar chart of sales by item, and a reorder list with Canned Sardines, Rice, and Bottled Water.">
+          <figcaption>A sample dashboard built only with Google Sheets formulas and charts. <span class="credit">Original illustration made for this website.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="intro-heading">
+      <div class="container narrow">
+        <h2 id="intro-heading">Introduction</h2>
+        <p>Many small businesses, such as sari-sari stores, small groceries, and hardware shops, still track their stock in a notebook. The owner writes down deliveries, counts items by hand, and adds up the day's sales with a calculator. This takes time, mistakes are easy to make, and the owner often notices too late that a best-selling item has run out.</p>
+        <p>Google Sheets is a free, web-based spreadsheet app that is part of Google Workspace. The file is saved online, so the owner and staff can open the same sheet from a computer or phone. Formulas do the counting and adding, colors warn when stock is low, and charts and pivot tables summarize sales in seconds.</p>
+        <p>This website explains how to use Google Sheets for one business process: <strong>recording sales, keeping inventory up to date, and deciding when to restock</strong>.</p>
+      </div>
+    </section>
+
+    <section class="section section-tint" aria-labelledby="objectives-heading">
+      <div class="container narrow">
+        <h2 id="objectives-heading">Objectives</h2>
+        <p>After reading this website, visitors should be able to:</p>
+        <ol class="objective-list">
+          <li>Explain why Google Sheets is a practical tool for small-business inventory and sales records.</li>
+          <li>Set up a workbook with separate sheets for products, sales, deliveries, and a dashboard.</li>
+          <li>Use dropdowns and lookup formulas to record sales quickly and accurately.</li>
+          <li>Compute current stock automatically and highlight items that need to be reordered.</li>
+          <li>Summarize sales using formulas, pivot tables, and charts.</li>
+          <li>Share and protect the file so staff can enter data without breaking formulas.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="overview-heading">
+      <div class="container">
+        <h2 id="overview-heading" class="center">Overview of the Topic</h2>
+        <p class="center section-intro">The guide builds one workbook with four sheets. Each sheet has one job, and formulas connect them. Select a sheet to read how it works.</p>
+        <ul class="sheet-grid">
+          <li class="sheet-card">
+            <p class="sheet-tab">Products</p>
+            <h3><a href="content.html#setup">The master list</a></h3>
+            <p>Every item with its price, stock count, and reorder level.</p>
+          </li>
+          <li class="sheet-card">
+            <p class="sheet-tab">Sales</p>
+            <h3><a href="content.html#recording">Recording sales</a></h3>
+            <p>One row per sale, entered with a dropdown or a Google Form.</p>
+          </li>
+          <li class="sheet-card">
+            <p class="sheet-tab">Deliveries</p>
+            <h3><a href="content.html#stock">Updating stock</a></h3>
+            <p>Restocks are logged so the current stock is always correct.</p>
+          </li>
+          <li class="sheet-card">
+            <p class="sheet-tab">Dashboard</p>
+            <h3><a href="content.html#monitoring">Monitoring sales</a></h3>
+            <p>Daily totals, a reorder list, pivot tables, and charts.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-tint" aria-labelledby="compare-heading">
+      <div class="container narrow">
+        <h2 id="compare-heading">Notebook vs. Google Sheets</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>How the same daily tasks compare</caption>
+            <thead>
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col">Paper notebook</th>
+                <th scope="col">Google Sheets</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Counting stock</th>
+                <td>Items are counted by hand and the count is written down.</td>
+                <td>Current stock is calculated from sales and deliveries.</td>
+              </tr>
+              <tr>
+                <th scope="row">Knowing when to reorder</th>
+                <td>The owner notices when the shelf is already empty.</td>
+                <td>Rows turn red when stock reaches the reorder level.</td>
+              </tr>
+              <tr>
+                <th scope="row">Daily sales total</th>
+                <td>Added up with a calculator at closing time.</td>
+                <td>A formula shows the total the moment a sale is entered.</td>
+              </tr>
+              <tr>
+                <th scope="row">Finding best sellers</th>
+                <td>Pages of entries must be reviewed by hand.</td>
+                <td>A pivot table and chart group sales by item or category.</td>
+              </tr>
+              <tr>
+                <th scope="row">Working as a team</th>
+                <td>Only one person can write in the notebook at a time.</td>
+                <td>Staff can enter sales from their own phones.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="next-link"><a class="button" href="content.html">Continue to the Guide</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">StockSheet: Google Sheets for Inventory and Sales Monitoring</p>
+        <p>IS 111 Final Project · Institute of Computing, Davao del Norte State College</p>
+      </div>
+      <div>
+        <p class="footer-title">Group Members</p>
+        <ul class="member-list">
+          <li>Camino, Ashley Kim</li>
+          <li>Camino, Shanee Denise T.</li>
+        </ul>
+      </div>
+      <p class="footer-note">Google Sheets, Google Forms, and Google Workspace are trademarks of Google LLC. This is a student project and is not affiliated with Google. The store and figures used on this website are made-up examples.</p>
+    </div>
+  </footer>
+</body>
+</html>

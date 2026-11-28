@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A step-by-step guide to building an inventory and sales monitoring workbook in Google Sheets, with formulas, dropdowns, conditional formatting, pivot tables, and charts.">
+  <title>Inventory &amp; Sales Guide | StockSheet: Google Sheets for Inventory and Sales</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="" width="34" height="34">
+        <span>StockSheet</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="content.html" aria-current="page">Inventory &amp; Sales Guide</a></li>
+          <li><a href="resources.html">Tutorials &amp; Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container narrow">
+        <p class="eyebrow">Main Content</p>
+        <h1>Building an Inventory and Sales Tracker in Google Sheets</h1>
+        <p class="lead">This guide follows a made-up neighborhood store, <strong>Aling Nena's Sari-Sari Store</strong>, as it moves its notebook records into one Google Sheets workbook.</p>
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-title">On this page</p>
+          <ol>
+            <li><a href="#setup">Setting up the workbook</a></li>
+            <li><a href="#recording">Recording sales accurately</a></li>
+            <li><a href="#stock">Computing stock automatically</a></li>
+            <li><a href="#alerts">Low-stock alerts</a></li>
+            <li><a href="#monitoring">Monitoring sales</a></li>
+            <li><a href="#sharing">Sharing and protecting the file</a></li>
+            <li><a href="#workflow">Sample daily workflow</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section id="setup" class="section" aria-labelledby="setup-heading">
+      <div class="container narrow">
+        <h2 id="setup-heading"><span class="step-badge">1</span> Setting Up the Workbook</h2>
+        <p>A Google Sheets file can hold several sheets, shown as tabs at the bottom of the screen. The store uses four tabs, and each one has a single job:</p>
+        <div class="table-wrap">
+          <table>
+            <caption>The four sheets in the workbook</caption>
+            <thead>
+              <tr>
+                <th scope="col">Sheet</th>
+                <th scope="col">Columns</th>
+                <th scope="col">Who fills it in</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Products</th>
+                <td>A: Item ID, B: Item, C: Category, D: Price, E: Starting stock, F: Received, G: Sold, H: Current stock, I: Reorder level, J: Status</td>
+                <td>The owner adds items. Columns F, G, H, and J are formulas.</td>
+              </tr>
+              <tr>
+                <th scope="row">Sales</th>
+                <td>A: Date, B: Item ID, C: Item, D: Qty, E: Unit price, F: Total</td>
+                <td>Staff enter the date, Item ID, and quantity. The rest are formulas.</td>
+              </tr>
+              <tr>
+                <th scope="row">Deliveries</th>
+                <td>A: Date, B: Item ID, C: Qty received</td>
+                <td>The owner records each restock.</td>
+              </tr>
+              <tr>
+                <th scope="row">Dashboard</th>
+                <td>Summary numbers, a pivot table, and a chart</td>
+                <td>Nobody types here. Everything is calculated.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Each data sheet can be turned into a <strong>table</strong> with <strong>Format &gt; Convert to table</strong>. Tables let you set a type for each column, such as number, currency, date, or dropdown, and Sheets flags cells that do not match the column type <a class="cite" href="resources.html#ref-2">[2]</a>. Sheets also offers pre-built tables, and Google lists inventory management as one of the uses they suit <a class="cite" href="resources.html#ref-2">[2]</a>.</p>
+        <aside class="callout">
+          <p class="callout-title">Key idea</p>
+          <p>Type each fact only once. Prices live in the Products sheet, and every other sheet looks them up. If a price changes, it only needs to be updated in one place.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="recording" class="section section-tint" aria-labelledby="recording-heading">
+      <div class="container narrow">
+        <h2 id="recording-heading"><span class="step-badge">2</span> Recording Sales Accurately</h2>
+        <p>Every sale becomes one row in the Sales sheet. To keep the records clean, the Item ID column uses a <strong>dropdown</strong>. Select the column, then choose <strong>Data &gt; Data validation &gt; Add rule</strong> and the option <strong>Dropdown from a range</strong>, pointing it at the Item IDs in the Products sheet. By default, Sheets rejects any entry that is not on the list <a class="cite" href="resources.html#ref-3">[3]</a>, so a typo like "P0O1" cannot be saved.</p>
+        <figure>
+          <img src="images/dropdown.svg" width="640" height="320" loading="lazy" alt="Illustration of the Sales sheet. A cell in the Item ID column is open, showing a dropdown list of products P001 Rice 1 kg to P005 Canned Sardines. A note explains that only listed Item IDs are allowed. The formula bar shows an XLOOKUP formula for the unit price.">
+          <figcaption>Figure 1. A dropdown keeps Item IDs consistent. <span class="credit">Original illustration made for this website.</span></figcaption>
+        </figure>
+
+        <h3>Looking up the item name and price</h3>
+        <p>Once an Item ID is chosen, <strong>XLOOKUP</strong> finds the matching item in the Products sheet and returns its name or price <a class="cite" href="resources.html#ref-5">[5]</a>. The last part of the formula is the value to show if the ID is not found. These formulas go in row 2 of the Sales sheet and are copied down:</p>
+        <dl class="formula-list">
+          <div>
+            <dt>C2 – Item name</dt>
+            <dd><code class="formula">=XLOOKUP(B2, Products!A:A, Products!B:B, "Not found")</code></dd>
+          </div>
+          <div>
+            <dt>E2 – Unit price</dt>
+            <dd><code class="formula">=XLOOKUP(B2, Products!A:A, Products!D:D, 0)</code></dd>
+          </div>
+          <div>
+            <dt>F2 – Total</dt>
+            <dd><code class="formula">=D2*E2</code></dd>
+          </div>
+        </dl>
+
+        <h3>Option: entering sales with Google Forms</h3>
+        <p>Staff who find spreadsheets hard to use on a phone can record sales through a short Google Form with two questions: Item ID and Quantity. In the form's <strong>Responses</strong> tab, choose <strong>Select destination for responses</strong> and link it to the store's spreadsheet <a class="cite" href="resources.html#ref-4">[4]</a>. The answers are sent to a responses sheet in the workbook, and the formulas can read from that sheet the same way they read from the Sales sheet.</p>
+        <figure>
+          <img src="images/form-flow.svg" width="640" height="300" loading="lazy" alt="Illustration of a phone showing a form called Record a Sale with Item ID P003 and quantity 6. An arrow shows the submission being saved as a new row, with a timestamp, in a sheet called Form Responses 1.">
+          <figcaption>Figure 2. A form submitted on a phone becomes a new row in the spreadsheet. <span class="credit">Original illustration made for this website.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="stock" class="section" aria-labelledby="stock-heading">
+      <div class="container narrow">
+        <h2 id="stock-heading"><span class="step-badge">3</span> Computing Stock Automatically</h2>
+        <p>Instead of counting shelves, the Products sheet works out the current stock from the Sales and Deliveries sheets. The <strong>SUMIFS</strong> function adds up only the rows that match a condition. Its order is: the range to add, then the range to check, then the condition <a class="cite" href="resources.html#ref-6">[6]</a>. These formulas go in row 2 of the Products sheet and are copied down:</p>
+        <dl class="formula-list">
+          <div>
+            <dt>F2 – Received</dt>
+            <dd><code class="formula">=SUMIFS(Deliveries!C:C, Deliveries!B:B, A2)</code></dd>
+          </div>
+          <div>
+            <dt>G2 – Sold</dt>
+            <dd><code class="formula">=SUMIFS(Sales!D:D, Sales!B:B, A2)</code></dd>
+          </div>
+          <div>
+            <dt>H2 – Current stock</dt>
+            <dd><code class="formula">=E2+F2-G2</code></dd>
+          </div>
+          <div>
+            <dt>J2 – Status</dt>
+            <dd><code class="formula">=IF(H2&lt;=I2, "Reorder", "OK")</code></dd>
+          </div>
+        </dl>
+        <p>For example, rice started with 40 bags, 20 more were delivered, and 52 were sold. The sheet calculates 40 + 20 − 52 = <strong>8 bags</strong> left. Because the reorder level for rice is 10, the status changes to <strong>Reorder</strong> without anyone counting.</p>
+      </div>
+    </section>
+
+    <section id="alerts" class="section section-tint" aria-labelledby="alerts-heading">
+      <div class="container narrow">
+        <h2 id="alerts-heading"><span class="step-badge">4</span> Low-Stock Alerts with Conditional Formatting</h2>
+        <p><strong>Conditional formatting</strong> changes a cell's color when a rule is true. To color a whole row, select the product rows, open <strong>Format &gt; Conditional formatting</strong>, choose <strong>Custom formula is</strong>, and enter the rule below with a light red fill <a class="cite" href="resources.html#ref-7">[7]</a>. The dollar signs lock the columns, so every cell in a row checks the same stock and reorder level.</p>
+        <p class="formula-single"><code class="formula">=AND($A2&lt;&gt;"", $H2&lt;=$I2)</code></p>
+        <figure>
+          <img src="images/lowstock.svg" width="660" height="300" loading="lazy" alt="Illustration of the Products sheet with six items. The rows for Rice 1 kg, Bottled Water 500 ml, and Canned Sardines are shaded red and marked Reorder because their current stock is at or below the reorder level. The other three items are marked OK.">
+          <figcaption>Figure 3. Rows at or below the reorder level stand out in red. <span class="credit">Original illustration made for this website.</span></figcaption>
+        </figure>
+        <p class="note">Custom formulas in conditional formatting can only refer to cells on the same sheet <a class="cite" href="resources.html#ref-7">[7]</a>. That is why the rule checks the Current stock column on the Products sheet itself.</p>
+      </div>
+    </section>
+
+    <section id="monitoring" class="section" aria-labelledby="monitoring-heading">
+      <div class="container narrow">
+        <h2 id="monitoring-heading"><span class="step-badge">5</span> Monitoring Sales</h2>
+        <h3>Summary numbers on the Dashboard</h3>
+        <p>A few formulas give the owner a quick view of the day. The first one adds up all sales dated today. It also works with Google Forms timestamps, which include the time of day:</p>
+        <dl class="formula-list">
+          <div>
+            <dt>Today's sales</dt>
+            <dd><code class="formula">=SUMIFS(Sales!F:F, Sales!A:A, "&gt;="&amp;TODAY(), Sales!A:A, "&lt;"&amp;TODAY()+1)</code></dd>
+          </div>
+          <div>
+            <dt>Items to reorder</dt>
+            <dd><code class="formula">=COUNTIF(Products!J:J, "Reorder")</code></dd>
+          </div>
+        </dl>
+
+        <h3>Pivot tables and charts</h3>
+        <p>A <strong>pivot table</strong> groups and totals data without writing formulas. Select the Sales data, choose <strong>Insert &gt; Pivot table</strong>, then add <em>Category</em> or <em>Item</em> under Rows and <em>Total</em> under Values. The pivot table refreshes whenever the sales data it comes from changes <a class="cite" href="resources.html#ref-8">[8]</a>. To show the result as a picture, select the pivot table and choose <strong>Insert &gt; Chart</strong>, then pick a chart type in the chart editor <a class="cite" href="resources.html#ref-9">[9]</a>.</p>
+        <figure>
+          <img src="images/pivot.svg" width="640" height="300" loading="lazy" alt="Illustration of a pivot table that sums sales by category: Drinks 220 pesos, Grocery 296 pesos, and a grand total of 516 pesos. Next to it is a bar chart of the same two categories.">
+          <figcaption>Figure 4. One day of sales grouped by category, with a matching chart. <span class="credit">Original illustration made for this website.</span></figcaption>
+        </figure>
+        <aside class="callout">
+          <p class="callout-title">What the owner learns</p>
+          <p>In this sample day, grocery items earned more than drinks, and rice was the top seller. The owner can use this to decide what to restock first and how much shelf space each item needs.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="sharing" class="section section-tint" aria-labelledby="sharing-heading">
+      <div class="container narrow">
+        <h2 id="sharing-heading"><span class="step-badge">6</span> Sharing and Protecting the File</h2>
+        <p>The owner shares the workbook with each staff member using the <strong>Share</strong> button and chooses a role: Viewer, Commenter, or Editor <a class="cite" href="resources.html#ref-1">[1]</a>. A cashier who enters sales needs Editor access, but should not be able to change prices or formulas by accident.</p>
+        <p>To prevent this, the owner uses <strong>Data &gt; Protect sheets and ranges</strong> on the Products and Dashboard sheets and chooses <strong>Restrict who can edit this range</strong>. A softer option, <strong>Show a warning when editing this range</strong>, lets people edit but asks them to confirm first <a class="cite" href="resources.html#ref-10">[10]</a>. Google notes that protection should not be used as a security measure <a class="cite" href="resources.html#ref-10">[10]</a>. It prevents accidents, not determined misuse.</p>
+        <p>If something does go wrong, <strong>version history</strong> shows who changed what and can restore an earlier version of the file <a class="cite" href="resources.html#ref-11">[11]</a>.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Suggested access for a small store</caption>
+            <thead>
+              <tr>
+                <th scope="col">Person</th>
+                <th scope="col">Role</th>
+                <th scope="col">Can edit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Owner</th>
+                <td>Owner</td>
+                <td>Everything, including prices and protection settings</td>
+              </tr>
+              <tr>
+                <th scope="row">Cashier</th>
+                <td>Editor</td>
+                <td>Sales sheet only (Products and Dashboard are protected)</td>
+              </tr>
+              <tr>
+                <th scope="row">Accountant</th>
+                <td>Viewer</td>
+                <td>Nothing. Can read the totals and reports</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section" aria-labelledby="workflow-heading">
+      <div class="container narrow">
+        <h2 id="workflow-heading"><span class="step-badge">7</span> Sample Daily Workflow</h2>
+        <p>Here is how one day at Aling Nena's Sari-Sari Store runs with the workbook. The store and names are made up for illustration.</p>
+        <ol class="timeline">
+          <li>
+            <p class="time">7:00 AM</p>
+            <h3>Check the reorder list</h3>
+            <p>Before opening, Aling Nena looks at the Dashboard. Rice, bottled water, and canned sardines are marked <strong>Reorder</strong>, so she calls her supplier.</p>
+          </li>
+          <li>
+            <p class="time">8:00 AM – 6:00 PM</p>
+            <h3>Record each sale</h3>
+            <p>Her helper, Jun, records every sale on his phone using the Google Form or the Item ID dropdown. The item name, price, and total fill in automatically.</p>
+          </li>
+          <li>
+            <p class="time">2:00 PM</p>
+            <h3>Log the delivery</h3>
+            <p>The supplier delivers 30 bags of rice. Aling Nena adds one row to the Deliveries sheet. The current stock for rice rises from 8 to 38, and its row is no longer red.</p>
+          </li>
+          <li>
+            <p class="time">7:00 PM</p>
+            <h3>Review the day</h3>
+            <p>At closing, the Dashboard shows the day's sales total. The pivot table and chart show which items sold best, so she plans tomorrow's orders.</p>
+          </li>
+        </ol>
+        <p class="next-link"><a class="button" href="resources.html">Next: Tutorials &amp; Resources</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-title">StockSheet: Google Sheets for Inventory and Sales Monitoring</p>
+        <p>IS 111 Final Project · Institute of Computing, Davao del Norte State College</p>
+      </div>
+      <div>
+        <p class="footer-title">Group Members</p>
+        <ul class="member-list">
+          <li>Camino, Ashley Kim</li>
+          <li>Camino, Shanee Denise T.</li>
+        </ul>
+      </div>
+      <p class="footer-note">Google Sheets, Google Forms, and Google Workspace are trademarks of Google LLC. This is a student project and is not affiliated with Google. The store and figures used on this website are made-up examples.</p>
+    </div>
+  </footer>
+</body>
+</html>
